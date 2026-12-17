@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.math.RoundingMode;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 @RequiredArgsConstructor
 public class OrderService {
@@ -51,6 +53,7 @@ public class OrderService {
         return tokenOrHeader;
     }
 
+    @Transactional
     public Order finalizeCart(String token, int pointsToUse) {
         token = token.trim();
         String email = jwtUtil.extractEmail(token);
@@ -61,6 +64,15 @@ public class OrderService {
 
         if (cart.getCartItems().isEmpty()) {
             throw new RuntimeException("Cart is empty. Cannot finalize order.");
+        }
+        
+        for (CartItem cartItem : cart.getCartItems()) {
+            Product product = cartItem.getProduct();
+
+            if (cartItem.getQuantity() > product.getStockQuantity()) {
+                throw new RuntimeException(
+                        "Not enough stock for product: " + product.getName());
+            }
         }
 
         Order order = new Order();
@@ -108,8 +120,7 @@ public class OrderService {
 
         int maxByTotal = total.intValue();
         int usablePoints = Math.max(0,
-                Math.min(pointsToUse, Math.min(availablePoints, maxByTotal))
-        );
+                Math.min(pointsToUse, Math.min(availablePoints, maxByTotal)));
 
         BigDecimal finalTotal = total;
 
@@ -122,8 +133,7 @@ public class OrderService {
             rewardService.redeemPoints(
                     email,
                     usablePoints,
-                    "Used at checkout for order " + order.getOrderId()
-            );
+                    "Used at checkout for order " + order.getOrderId());
         }
 
         order.setTotal(finalTotal);
@@ -137,8 +147,7 @@ public class OrderService {
             rewardService.earnPoints(
                     customer.getCustomerId(),
                     pointsEarned,
-                    "Order purchase"
-            );
+                    "Order purchase");
         }
 
         cart.getCartItems().clear();
@@ -154,4 +163,3 @@ public class OrderService {
         return orderRepository.findOrdersByCustomerId(customer.getCustomerId());
     }
 }
-
