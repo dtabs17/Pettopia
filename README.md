@@ -1,6 +1,6 @@
-# Pettopia Online Pet Store
+# Paw & Parcel
 
-Pettopia is a full-stack pet supplies store built with React, Spring Boot and MariaDB.
+Paw & Parcel is an online pet store built with React, Spring Boot and MariaDB.
 
 Customers can browse products, manage their cart and wishlist, place orders and use loyalty points. A separate admin interface supports product management, image uploads and discount codes.
 
@@ -36,15 +36,15 @@ Customers can browse products, manage their cart and wishlist, place orders and 
 The React frontend communicates with the Spring Boot REST API through service modules. Spring Data JPA handles database access to MariaDB. The backend is organised by feature, while the frontend separates pages/components from API services:
 
 ```text
-Pettopia-Online-Pet-Store/
+paw-and-parcel/
 ├── backend/
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/pettopia/com/
+│   │   │   ├── java/com/pawandparcel/
 │   │   │   │   ├── admin/        cart/       category/    customer/
 │   │   │   │   ├── discount/     order/      product/     review/
 │   │   │   │   ├── reward/       security/   wishlist/    config/
-│   │   │   │   └── AssignmentTwoStarterApplication.java
+│   │   │   │   └── PawAndParcelApplication.java
 │   │   │   └── resources/
 │   │   └── test/java/
 │   └── pom.xml
@@ -82,8 +82,8 @@ The backend includes the Maven Wrapper, so you don't need to install Maven separ
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/dtabs17/Pettopia-Online-Pet-Store.git
-cd Pettopia-Online-Pet-Store
+git clone https://github.com/dtabs17/paw-and-parcel.git
+cd paw-and-parcel
 ```
 
 ### 2. Import the database
@@ -91,17 +91,17 @@ cd Pettopia-Online-Pet-Store
 The included SQL dump contains the database schema and sample data:
 
 ```text
-backend/src/main/resources/static/sql/pettopia.sql
+backend/src/main/resources/static/sql/paw_and_parcel.sql
 ```
 
-Import it using phpMyAdmin or a compatible MySQL/MariaDB client. **The dump already contains `CREATE DATABASE pettopia` and `USE pettopia`**, so import it on a server where the `pettopia` database does not already exist. If you've already created the database, adjust the dump accordingly before importing.
+Import it using phpMyAdmin or a compatible MySQL/MariaDB client. **The dump already contains `CREATE DATABASE paw_and_parcel` and `USE paw_and_parcel`**, so import it on a server where the `paw_and_parcel` database does not already exist. If you've already created the database, adjust the dump accordingly before importing.
 
 ### 3. Configure the backend
 
 Copy `.env.example` to `.env` **in the repository root**, then enter your local database credentials and a JWT secret:
 
 ```dotenv
-DB_URL=jdbc:mysql://localhost:3306/pettopia
+DB_URL=jdbc:mysql://localhost:3306/paw_and_parcel
 DB_USERNAME=your_database_username
 DB_PASSWORD=your_database_password
 SERVER_PORT=8080
@@ -112,7 +112,7 @@ DEMO_PASSWORD_RESET_ENABLED=false
 
 The Spring Boot configuration imports this root `.env` file when the backend is launched from its `backend/` directory. The `.env` file is Git-ignored and must not be committed.
 
-Uploaded images are stored under `${user.home}/pettopia-images` by default. To use a different location, set the Spring property `app.upload.dir` in your local configuration.
+Uploaded images are stored under `${user.home}/paw-and-parcel-images` by default. To use a different location, set the Spring property `app.upload.dir` in your local configuration.
 
 ### 4. Start the backend
 
@@ -173,7 +173,7 @@ Archiving marks products as unavailable to customer flows. Archived products can
 
 ### Demo password reset
 
-Pettopia does not send password-reset emails. For **local testing with test accounts only**, set `DEMO_PASSWORD_RESET_ENABLED=true` in the root `.env` file and **restart the backend**.
+Paw & Parcel does not send password-reset emails. For **local testing with test accounts only**, set `DEMO_PASSWORD_RESET_ENABLED=true` in the root `.env` file and **restart the backend**.
 
 When enabled, the forgot-password page displays a reset link containing an expiring, single-use token. The token is stored in the database and used to complete the reset. Both reset endpoints are disabled by default when the setting is `false`.
 
@@ -191,13 +191,13 @@ Run the backend test suite from `backend/`:
 .\mvnw.cmd clean test
 ```
 
-On Linux or macOS, use `./mvnw clean test`. The suite covers Spring application startup, product service responses, demo password-reset controller behaviour and reward operations. The application-context test requires a locally available database with the configured connection details.
+On Linux or macOS, use `./mvnw clean test`. The suite covers Spring application startup, product service responses, demo password-reset controller behaviour, checkout stock validation and reward operations. The application-context test requires a locally available database with the configured connection details.
 
 ## Related Engineering Project
 
-### [Pettopia Docker Optimisation](https://github.com/dtabs17/pettopia-docker-optimisation)
+### [Paw and Parcel Docker Optimisation](https://github.com/dtabs17/paw-and-parcel-docker-optimisation)
 
-A separate project that investigated Docker image size and build performance using an earlier version of Pettopia's Spring Boot backend.
+A separate project that investigated Docker image size and build performance using an earlier version of Paw & Parcel's Spring Boot backend.
 
 In the November 2026 experiment, Docker image disk usage decreased by **39.3%** (917 MB to 557 MB), and average no-cache build time was **31.5% lower** across five runs per configuration. These measurements relate to the earlier backend version and should not be assumed to apply to the current codebase.
 
