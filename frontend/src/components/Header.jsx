@@ -19,7 +19,7 @@ function Header({ user, setUser }) {
 
             <div className="d-flex align-items-center gap-3">
                 <Link to="/" className="navbar-brand fs-3 fw-bold">
-                    Pettopia
+                    Paw & Parcel
                 </Link>
 
                 {user && (
